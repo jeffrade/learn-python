@@ -1,0 +1,7 @@
+#TODO Python ignore patterns
+
+# app specific
+claude.session
+claude.txt
+claude.chat
+docs/superpowers/
