@@ -43,6 +43,22 @@ When running the guide interactively, Claude Code must follow the Ground Rules a
 - **httpx 0.28+**: async tests use `AsyncClient(transport=ASGITransport(app=app))`, NOT deprecated `app=` kwarg
 - `asyncio_mode = "auto"` in `[tool.pytest.ini_options]` requires `pytest-asyncio` dev dep
 
+## Guide status (as of 2026-05-30)
+
+Guide redesign is spec'd AND planned — implementation **not yet started**.
+- Spec (rationale): `docs/superpowers/specs/2026-05-30-pytest-test-redesign-design.md`
+- Plan (executable, INLINE mode): `docs/superpowers/plans/2026-05-30-pytest-test-redesign.md` — its **"Session Handoff & Resume State"** section is the source of truth for resuming; to continue, work that plan top-to-bottom (sub-skill: `superpowers:executing-plans`).
+
+Core direction: deterministic verdicts — pytest-verified challenges (pre-written stub + test) for 22 testable challenges; fixed acceptance-criteria checklists for 17 app/process challenges; numeric scoring dropped → pass/fail completion count. CC stays as interactive tutor only (concepts, hints, runs the verdict — never judges or edits solutions). Offline-safe: `.venv` populated from Module 0; execution needs only `uv run pytest`/`uv run mypy`, never `uv add`.
+
+**When running the guide and user hits a confusing/wrong section:** fix inline via Opus subagent, log the issue as a new file in `docs/todos/`.
+
+**User's Java instincts are sound.** When Python behavior conflicts with Java logic, validate the instinct first — the guide may be wrong, not the user.
+
+## Verification
+
+Run user solutions with `uv run python <file>.py` or `uv run pytest` (once tests exist). uv will emit DEBUG logs — expected, not an error (UV_LOG or RUST_LOG set in environment).
+
 ## Docs
 
 - `docs/superpowers/specs/` — design specs for guide improvements

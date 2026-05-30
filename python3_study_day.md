@@ -94,6 +94,8 @@ asyncio_mode = "auto"
 
 > **Note:** `asyncio_mode = "auto"` requires the `pytest-asyncio` dev dep installed above — without it the option is silently ignored and async tests fail with "coroutine never awaited".
 
+> **Note:** the key is `ignore_missing_imports` (about un-stubbed *imports*) — there is no `ignore_missing_stubs` option in mypy.
+
 > **Java analog:** `mypy --strict` ≈ `javac -Werror` with null-safety enforced everywhere (think Kotlin's null types) — far stricter than just `-Xlint:unchecked`.
 
 > **Note on ANN rules:** The `ANN` ruff rules require type annotations on every function. Module 1–4 reference snippets and early challenge scratch files will trigger ANN warnings — that's expected. ANN enforcement is the goal from Module 5 onward. For early work, either add `# noqa: ANN` inline or ignore ruff ANN output until Module 5.
@@ -199,7 +201,17 @@ print(str(p))    # (1, 2)
 
 > **Java analog:** `__repr__` ≈ a debug-friendly `toString()`. `__str__` ≈ a display-friendly `toString()`. Java has only one `toString()`.
 
-**`__slots__`** — eliminates per-instance `__dict__`, reduces memory for many instances:
+**`__slots__`** — reduces memory for many instances.
+
+First, what `__dict__` is: every Python instance stores its attributes in a per-instance dict called `__dict__`. That's why you can tack on new attributes at runtime (no Java equivalent — Java fields are fixed at compile time).
+```python
+p = Point(1, 2)
+print(p.__dict__)   # {'x': 1, 'y': 2}
+p.z = 3             # works — just adds a new key
+```
+The cost: `__dict__` is a full hash map. Flexible, but ~200–400 bytes of overhead per instance. Fine for a handful of objects; painful when you allocate thousands.
+
+`__slots__` replaces `__dict__` with a fixed set of named slots — think C struct fields, or Java's fixed field layout. No dynamic attribute addition (`p.z = 3` raises `AttributeError`). Big memory win at scale.
 ```python
 class Lean:
     __slots__ = ('x', 'y')
@@ -210,16 +222,16 @@ class Lean:
 > **Java analog:** No Java equivalent — Java class fields are fixed by definition. `__slots__` is a Python-specific memory optimization.
 
 ### Challenge 1A
-Write a class `Vector` with `x`, `y` attributes that:
+Write a class `Vector` with `float` `x`, `y` attributes that:
 - Uses `__slots__`
-- Implements `__repr__` returning `Vector(x, y)`
+- Implements `__repr__` returning `Vector(x, y)` (reflecting the float values)
 - Implements `__add__` returning a new `Vector`
 - Implements `__eq__` comparing component-wise
 
 **Hints** (CC delivers one per "hint" request):
 1. "What dunder methods correspond to `+`, `==`, and string representation respectively?"
-2. "`__slots__ = ('x', 'y')` goes at class level before `__init__`. `__repr__` must return a string."
-3. "`__add__` takes `self` and `other`, returns `Vector(self.x + other.x, self.y + other.y)`. `__eq__` returns `self.x == other.x and self.y == other.y`."
+2. "`__slots__ = ('x', 'y')` goes at class level before `__init__`. `__init__` signature is `def __init__(self, x: float, y: float)`. `__repr__` must return a string that reflects the float values (e.g. `f'Vector({self.x}, {self.y})'`)."
+3. "`__add__` takes `self` and `other`, returns `Vector(self.x + other.x, self.y + other.y)` (float + float → float). `__eq__` returns `self.x == other.x and self.y == other.y`."
 
 ### Challenge 1B
 Write a function `safe_append(val, lst=None)` that won't exhibit the mutable-default bug, then demonstrate that calling it three times with no `lst` argument produces three independent lists.

@@ -1,4 +1,6 @@
 #TODO Python ignore patterns
+*.egg-info/
+__pycache__/
 
 # app specific
 claude.session
