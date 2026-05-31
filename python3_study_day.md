@@ -17,10 +17,10 @@
 > 1. Read the concept summary aloud (concise, no padding).
 > 2. Show the reference snippet(s).
 > 3. Issue the challenge — wait for the user to write and paste/save code.
-> 4. Run the code, verify output, identify any issues.
-> 5. If wrong: show the corrected version and explain the delta specifically.
-> 6. Ask one follow-up "why" question before moving on.
-> 7. CC: Keep a running score: [Modules Done / 11 required + 1 optional].
+> 4. **Verify step:** CC does NOT judge correctness. For 🧪 pytest-verified challenges, run `uv run pytest tests/test_challenge_<id>.py` and report green/red — on red, name the failing case (expected vs actual); the user retries. For 👁 CC-verified challenges, run the `Acceptance` checklist probes and mark done only when all pass. CC never edits the user's solution.
+> 5. On green / all-pass: ask one follow-up "why" question before moving on.
+> 6. **Honor system:** pytest challenge tests live in `tests/` and are readable. Don't open a challenge's test to read its expected values before attempting it.
+> 7. CC: Track completion, not points. Report `[pytest-verified passing / 22] + [CC-verified done / 17]`. A challenge counts done only when its pytest test is green or every Acceptance item passes.
 
 ---
 
@@ -222,6 +222,8 @@ class Lean:
 > **Java analog:** No Java equivalent — Java class fields are fixed by definition. `__slots__` is a Python-specific memory optimization.
 
 ### Challenge 1A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_1a.py`. Verify: `uv run pytest tests/test_challenge_1a.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a class `Vector` with `float` `x`, `y` attributes that:
 - Uses `__slots__`
 - Implements `__repr__` returning `Vector(x, y)` (reflecting the float values)
@@ -234,6 +236,8 @@ Write a class `Vector` with `float` `x`, `y` attributes that:
 3. "`__add__` takes `self` and `other`, returns `Vector(self.x + other.x, self.y + other.y)` (float + float → float). `__eq__` returns `self.x == other.x and self.y == other.y`."
 
 ### Challenge 1B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_1b.py`. Verify: `uv run pytest tests/test_challenge_1b.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a function `safe_append(val, lst=None)` that won't exhibit the mutable-default bug, then demonstrate that calling it three times with no `lst` argument produces three independent lists.
 
 **Hints** (CC delivers one per "hint" request):
@@ -341,6 +345,8 @@ list(itertools.accumulate([1,2,3,4,5]))      # [1, 3, 6, 10, 15]
 > **Java analog:** `itertools.chain` ≈ `Stream.concat()`. `itertools.islice` ≈ `stream.limit()`. `itertools.accumulate` ≈ `stream.reduce()` with intermediate results.
 
 ### Challenge 2A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_2a.py`. Verify: `uv run pytest tests/test_challenge_2a.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a generator `running_average()` that accepts values via `send()` and yields the running mean after each value.
 
 **Hints** (CC delivers one per "hint" request):
@@ -349,7 +355,9 @@ Write a generator `running_average()` that accepts values via `send()` and yield
 3. "Track `total` and `count`. Each `send(x)` increments both. Yield `total / count` each iteration."
 
 ### Challenge 2B
-Using only `itertools` (no loops), produce the list of all 2-card hands from a deck of ranks `['A','K','Q','J','10']` (order doesn't matter). Print the count and first 5.
+> 🧪 **pytest-verified.** Fill `solutions/challenge_2b.py`. Verify: `uv run pytest tests/test_challenge_2b.py`. Don't read the test's expected values before attempting (honor system).
+
+Write `two_card_hands(ranks: list[str]) -> list[tuple[str, str]]` that returns every 2-card hand (order irrelevant) using only `itertools` (no loops). For the deck `['A','K','Q','J','10']` it returns 10 hands, first `('A','K')`.
 
 **Hints** (CC delivers one per "hint" request):
 1. "Which `itertools` function generates combinations where order doesn't matter?"
@@ -475,6 +483,8 @@ inv.count = -1   # ValueError
 > **Java analog:** A descriptor ≈ a custom `BeanPropertyDescriptor` or Jakarta Validation `ConstraintValidator` — intercepts get/set at the class level. Java achieves this with getters/setters; Python does it transparently on attribute access.
 
 ### Challenge 3A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_3a.py`. Verify: `uv run pytest tests/test_challenge_3a.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a decorator `@rate_limit(calls_per_second=2)` that raises `RuntimeError` if the decorated function is called more than N times per second.
 
 **Hints** (CC delivers one per "hint" request):
@@ -484,6 +494,8 @@ Write a decorator `@rate_limit(calls_per_second=2)` that raises `RuntimeError` i
 4. "Raise `RuntimeError('rate limit exceeded')` before calling `func` if the count check fails. Otherwise append the timestamp and proceed."
 
 ### Challenge 3B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_3b.py`. Verify: `uv run pytest tests/test_challenge_3b.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a `TypedAttr` descriptor that enforces a specific type on set (parametrize the type at class-definition time using `__set_name__`). Demonstrate it on a `Person` class with `name: str` and `age: int`.
 
 **Hints** (CC delivers one per "hint" request):
@@ -596,6 +608,8 @@ assert a is b   # same instance
 > **Java analog:** No direct Java equivalent. Metaclasses control class *creation* — the closest Java concept is a custom `ClassLoader` or annotation processor that modifies class definitions at load time.
 
 ### Challenge 4A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_4a.py`. Verify: `uv run pytest tests/test_challenge_4a.py`. Don't read the test's expected values before attempting (honor system).
+
 Using `dataclass`, model a `BankAccount` with `owner: str`, `balance: float = 0.0`. Add a `deposit(amount)` and `withdraw(amount)` method that raises `ValueError` on overdraft. Demonstrate with a test sequence.
 
 **Hints** (CC delivers one per "hint" request):
@@ -604,6 +618,8 @@ Using `dataclass`, model a `BankAccount` with `owner: str`, `balance: float = 0.
 3. "`def withdraw(self, amount: float) -> None: if amount > self.balance: raise ValueError('overdraft')`. `deposit` just does `self.balance += amount`."
 
 ### Challenge 4B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_4b.py`. Verify: `uv run pytest tests/test_challenge_4b.py`. Don't read the test's expected values before attempting (honor system).
+
 Build a `RegistryMeta` metaclass that auto-registers every subclass of a base `Plugin` class in a class-level dict keyed by class name. Then define two plugin subclasses and assert they are both in the registry.
 
 **Hints** (CC delivers one per "hint" request):
@@ -708,6 +724,8 @@ def logged(func: Callable[P, R]) -> Callable[P, R]:
 > **Java analog:** `ParamSpec` has no Java equivalent — Java generics cannot capture the parameter list shape of a method reference. It exists purely to make decorator type signatures lossless.
 
 ### Challenge 5A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_5a.py`. Verify: `uv run pytest tests/test_challenge_5a.py`. Don't read the test's expected values before attempting (honor system).
+
 Type-annotate a generic `Result[T]` class (no library, pure Python) that holds either a value `T` or an error `str`, with `.ok` and `.err` class-methods and a `.unwrap()` that raises on error. Use `Generic[T]`.
 
 **Hints** (CC delivers one per "hint" request):
@@ -716,6 +734,8 @@ Type-annotate a generic `Result[T]` class (no library, pure Python) that holds e
 3. "`.ok(value)` and `.err(msg)` are classmethods that set internal `_value` / `_error` state. `.unwrap()` checks which is set and raises `ValueError` if it's an error."
 
 ### Challenge 5B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_5b.py`. Verify: `uv run pytest tests/test_challenge_5b.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a `Protocol` called `Serializable` with `.to_dict() -> dict[str, Any]` and `.from_dict(d: dict) -> Self`. Implement it on a `Config` dataclass. (Python 3.11+ has `Self`; use `TypeVar` bound if needed.)
 
 **Hints** (CC delivers one per "hint" request):
@@ -839,6 +859,8 @@ async def safe_update(shared_dict, key, value):
 > **Java analog:** `asyncio.Lock` ≈ `java.util.concurrent.locks.ReentrantLock` — but cooperative, not preemptive.
 
 ### Challenge 6A
+> 🧪 **pytest-verified.** Fill `solutions/challenge_6a.py`. Verify: `uv run pytest tests/test_challenge_6a.py`. Don't read the test's expected values before attempting (honor system).
+
 Write an async function `download_all(urls, concurrency=5)` using `asyncio.Semaphore` and `asyncio.gather`. Simulate each "download" with `await asyncio.sleep(random.random())` and return a list of `(url, elapsed)` tuples. Time the total run and show concurrency working.
 
 **Hints** (CC delivers one per "hint" request):
@@ -847,6 +869,8 @@ Write an async function `download_all(urls, concurrency=5)` using `asyncio.Semap
 3. "Time with `time.perf_counter()` (not `asyncio.get_event_loop().time()` — `get_event_loop()` is deprecated when called with no running loop). `t0 = time.perf_counter(); await asyncio.sleep(random.random()); elapsed = time.perf_counter() - t0`. Return `(url, elapsed)`."
 
 ### Challenge 6B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_6b.py`. Verify: `uv run pytest tests/test_challenge_6b.py`. Don't read the test's expected values before attempting (honor system).
+
 Write a CPU-bound function `is_prime(n)` and use `ProcessPoolExecutor` to check primality for a list of 20 large numbers (>1,000,000). Compare wall-clock time to a sequential version.
 
 **Hints** (CC delivers one per "hint" request):
@@ -957,20 +981,24 @@ class Transaction:
 > **Java analog:** `__enter__`/`__exit__` protocol ≈ Java `AutoCloseable` (`open()`/`close()`). Return `False` from `__exit__` to let exceptions propagate — same as not swallowing in a `catch` block.
 
 ### Challenge 7A
-Write a `retry_context` context manager (using `contextlib.contextmanager`) that re-runs the block up to N times on a given exception type, with exponential backoff. Use it to wrap a flaky function.
+> 🧪 **pytest-verified.** Fill `solutions/challenge_7a.py`. Verify: `uv run pytest tests/test_challenge_7a.py`. Don't read the test's expected values before attempting (honor system).
+
+Write `retry_call(func, *, exception, attempts)` that calls `func()`, retries on `exception` up to `attempts` times with exponential backoff (`time.sleep(2 ** attempt)`), and re-raises after the last attempt. (A `@contextmanager` can't re-run its `with` block, so retry is a callable wrapper, not a context manager — that's the lesson here.)
 
 **Hints** (CC delivers one per "hint" request):
-1. "Which `contextlib` decorator turns a generator function into a context manager? Where in the function does the `with` block execute?"
-2. "`@contextmanager`. The `yield` is the `with` block. Wrap it in a `for attempt in range(n):` loop."
-3. "Catch the target exception inside the loop. On the last attempt (`attempt == n - 1`), re-raise. Otherwise `time.sleep(2 ** attempt)` for exponential backoff."
-4. "Structure: `for attempt in range(n): try: yield; return  # success  except exc_type: if attempt == n-1: raise; time.sleep(2 ** attempt)`"
+1. "A `with` block runs its body once and can't re-run itself — so retry has to be a callable wrapper that calls `func()` repeatedly. What loop structure runs `func()` up to `attempts` times?"
+2. "`def retry_call(func, *, exception, attempts):` — loop `for attempt in range(attempts):` with `try: return func()` inside."
+3. "`except exception:` inside the loop. On the last attempt (`attempt == attempts - 1`), re-raise. Otherwise `time.sleep(2 ** attempt)` for exponential backoff."
+4. "Structure: `for attempt in range(attempts): try: return func()  except exception: if attempt == attempts - 1: raise; time.sleep(2 ** attempt)`"
 
 ### Challenge 7B
-Design a 3-level exception hierarchy for a fictional payment system (`PaymentError > CardDeclinedError, FraudDetectedError > InsufficientFundsError`). Write a dispatcher that catches each at the right level and prints a distinct message.
+> 🧪 **pytest-verified.** Fill `solutions/challenge_7b.py`. Verify: `uv run pytest tests/test_challenge_7b.py`. Don't read the test's expected values before attempting (honor system).
+
+Write `describe_payment_error(error: PaymentError) -> str` that returns a distinct message per error type, matched most-specific first. Hierarchy: `PaymentError > CardDeclinedError > InsufficientFundsError`; `PaymentError > FraudDetectedError`.
 
 **Hints** (CC delivers one per "hint" request):
-1. "Define `PaymentError(Exception)` first. Each subclass calls `super().__init__(message)` in its `__init__`."
-2. "`except` clauses match most-specific first. `InsufficientFundsError` before `CardDeclinedError` before `PaymentError`. Python checks top-to-bottom and stops at first match."
+1. "Define `PaymentError(Exception)` first, then the subclasses. `CardDeclinedError(PaymentError)`, `FraudDetectedError(PaymentError)`, `InsufficientFundsError(CardDeclinedError)`."
+2. "Dispatch with `isinstance`, checking most-specific first: `InsufficientFundsError` before `CardDeclinedError` before `FraudDetectedError` before `PaymentError`. Return a distinct string at each level — order matters because a subclass also passes its parent's `isinstance` check."
 
 ---
 
@@ -1116,6 +1144,14 @@ match command.split():
 | `hypercorn` / `uvicorn` | ASGI servers |
 
 ### Challenge 8A
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] Test file has ≥1 `@pytest.fixture`, ≥1 `@pytest.mark.parametrize`, ≥1 `pytest.raises`.
+- [ ] `uv run pytest <their_file>` → all green.
+- [ ] **CC probe** (run against their `ShoppingCart`, not their tests): `c.add("x", 3, 2.0)` then `c.total() == 6.0` (qty must multiply, not be ignored); after `c.discount(10)` the total reflects 10% off. Catches a qty-ignoring `total()` or a no-op `discount()`.
+- [ ] Their own tests cover: add-item, `total()` with `qty ≥ 2`, `discount`, and an error/overdraft case.
+
 Write a `pytest` test suite for a `ShoppingCart` class (you write both). Cart must support `add(item, qty, price)`, `remove(item)`, `total() -> float`, `discount(pct: float)`. Include at least: one fixture, one parametrized test, and one test using `pytest.raises`.
 
 **Hints** (CC delivers one per "hint" request):
@@ -1124,6 +1160,8 @@ Write a `pytest` test suite for a `ShoppingCart` class (you write both). Cart mu
 3. "`with pytest.raises(ValueError):` wraps code expected to raise. To assert the message: `with pytest.raises(ValueError, match='overdraft'):`."
 
 ### Challenge 8B
+> 🧪 **pytest-verified.** Fill `solutions/challenge_8b.py`. Verify: `uv run pytest tests/test_challenge_8b.py`. Don't read the test's expected values before attempting (honor system).
+
 Using `singledispatch`, write a `serialize(obj)` function that handles `int`, `float`, `str`, `list`, `dict`, and raises `TypeError` for unknown types. Write a pytest suite covering all branches.
 
 **Hints** (CC delivers one per "hint" request):
@@ -1232,6 +1270,7 @@ d = json.loads(s, object_hook=event_decoder)
 ---
 
 ### Challenge 9A — `pathlib`: recursive file listing
+> 🧪 **pytest-verified.** Fill `solutions/challenge_9a.py`. Verify: `uv run pytest tests/test_challenge_9a.py`. Don't read the test's expected values before attempting (honor system).
 
 Write a function `list_python_files(root: str) -> list[tuple[str, int]]` that:
 - Takes a root directory path
@@ -1246,6 +1285,7 @@ Write a function `list_python_files(root: str) -> list[tuple[str, int]]` that:
 ---
 
 ### Challenge 9B — `re`: named group extraction
+> 🧪 **pytest-verified.** Fill `solutions/challenge_9b.py`. Verify: `uv run pytest tests/test_challenge_9b.py`. Don't read the test's expected values before attempting (honor system).
 
 Given log lines in the format `YYYY-MM-DD HH:MM:SS LEVEL message`, write `parse_log_line(line: str) -> dict[str, str] | None` that:
 - Returns a dict with keys `date`, `time`, `level`, `message`
@@ -1259,6 +1299,7 @@ Given log lines in the format `YYYY-MM-DD HH:MM:SS LEVEL message`, write `parse_
 ---
 
 ### Challenge 9C — `datetime`: parse, shift, localize
+> 🧪 **pytest-verified.** Fill `solutions/challenge_9c.py`. Verify: `uv run pytest tests/test_challenge_9c.py`. Don't read the test's expected values before attempting (honor system).
 
 Write `normalize_timestamp(s: str, offset_hours: int) -> str` that:
 - Parses `s` as `'YYYY-MM-DD HH:MM'` (naive, assume local time)
@@ -1273,6 +1314,11 @@ Write `normalize_timestamp(s: str, offset_hours: int) -> str` that:
 ---
 
 ### Challenge 9D — `subprocess`: safe command runner
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `run_cmd(["echo", "hi"])` returns `"hi"` (stripped).
+- [ ] `run_cmd(["ls", "/nonexistent"])` raises `RuntimeError` with a **non-empty** message (e.g. contains "nonexistent" or "No such file"). (`["false"]` exits nonzero but emits *empty* stderr, so it can't verify the message is carried — use a command that actually writes to stderr.)
 
 Write `run_cmd(args: list[str]) -> str` that:
 - Runs the command
@@ -1287,6 +1333,7 @@ Write `run_cmd(args: list[str]) -> str` that:
 ---
 
 ### Challenge 9E — Integration: dated file walker
+> 🧪 **pytest-verified.** Fill `solutions/challenge_9e.py`. Verify: `uv run pytest tests/test_challenge_9e.py`. Don't read the test's expected values before attempting (honor system).
 
 Write `find_dated_files(root: str, pattern: str) -> list[tuple[datetime, Path]]` that:
 - Walks `root` recursively with `pathlib`
@@ -1411,20 +1458,32 @@ async def add_timing(request: Request, call_next):  # call_next: Callable[[Reque
 ---
 
 ### Challenge 10A — `httpx`: fetch and parse
+> 👁 **CC-verified.**
 
-Write `get_json(url: str) -> dict` that:
-- Makes a GET request with a 5-second timeout
+**Acceptance:**
+- [ ] With `transport=httpx.MockTransport(handler)` returning `200 json={"ok": true}` → `get_json(...)` returns `{"ok": True}`.
+- [ ] With MockTransport returning `404` → raises `RuntimeError` whose message contains `404`.
+
+Write `get_json(url: str, transport: httpx.BaseTransport | None = None) -> dict` that:
+- Makes a GET request with a 5-second timeout, using `httpx.Client(transport=transport)` so a test can inject a `MockTransport` (in real use `transport=None` → a normal client)
 - Raises `RuntimeError` with the status code if not 2xx
 - Returns the parsed JSON as a dict
 
 **Hints** (CC delivers one per "hint" request):
-1. "httpx sync API: `httpx.get(url, timeout=5.0)`. What method raises on 4xx/5xx?"
+1. "Open a client: `with httpx.Client(transport=transport, timeout=5.0) as client:` then `client.get(url)`. The `transport` param is what lets a test swap in a `MockTransport` deterministically — a module-level `httpx.get(url)` can't be mocked without monkeypatching."
 2. "`r.raise_for_status()` raises `httpx.HTTPStatusError` on non-2xx responses."
 3. "Catch `httpx.HTTPStatusError as e:` and `raise RuntimeError(f'HTTP {e.response.status_code}')`. On success return `r.json()`."
 
 ---
 
 ### Challenge 10B — Pydantic: validated model
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] Valid construction succeeds.
+- [ ] `price <= 0` raises `ValidationError`.
+- [ ] `name == ""` raises `ValidationError`.
+- [ ] `tags` defaults to `[]`.
 
 Define a `Product(BaseModel)` with:
 - `name: str` (min length 1)
@@ -1441,6 +1500,12 @@ Demonstrate: valid construction, invalid price raises `ValidationError`, invalid
 ---
 
 ### Challenge 10C — FastAPI: in-memory CRUD routes
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `GET /items` on empty store → `200`, body `[]`.
+- [ ] `POST /items {"name":"x","price":1.0}` → stores, echoes body.
+- [ ] `GET /items/999` → `404`.
 
 Create a FastAPI app with:
 - `GET /items` — returns all items
@@ -1457,6 +1522,12 @@ Use an in-memory dict. No Pydantic models yet — plain dicts.
 ---
 
 ### Challenge 10D — add Pydantic models to the routes
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `POST` returns `ItemOut` including an `id`.
+- [ ] Response excludes fields not in `ItemOut`.
+- [ ] Status `201`.
 
 Take the routes from 10C, add:
 - `ItemIn(BaseModel)` — request body for POST
@@ -1472,6 +1543,12 @@ Take the routes from 10C, add:
 ---
 
 ### Challenge 10E — auth dependency
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] Missing `X-API-Key` → `401`.
+- [ ] Wrong key → `401`.
+- [ ] Correct key `test-key` → `200`.
 
 Add a `verify_api_key` dependency that:
 - Reads `X-API-Key` from request headers
@@ -1480,13 +1557,18 @@ Add a `verify_api_key` dependency that:
 
 **Hints** (CC delivers one per "hint" request):
 1. "What FastAPI import marks a parameter as a dependency? What import reads a header?"
-2. "`from fastapi import Depends, Header, HTTPException`. Define `def verify_api_key(x_api_key: str = Header(...)) -> str:` — FastAPI injects the header value automatically."
-3. "Inside the dependency, `if x_api_key != 'test-key': raise HTTPException(status_code=401, detail='Bad API key')`. Add `api_key: str = Depends(verify_api_key)` to protected routes."
-4. "Full dependency: `def verify_api_key(x_api_key: str = Header(...)) -> str: if x_api_key != 'test-key': raise HTTPException(status_code=401, detail='Bad API key'); return x_api_key`. Route: `@app.get('/items') async def list_items(api_key: str = Depends(verify_api_key)) -> list[Item]: ...`."
+2. "`from fastapi import Depends, Header, HTTPException`. Define `def verify_api_key(x_api_key: str | None = Header(default=None)) -> str:`. Use `default=None` — **not** `Header(...)` (required) — so a *missing* header arrives as `None` and your code returns 401. With `Header(...)`, FastAPI auto-raises **422** for a missing header, which is the wrong status for auth."
+3. "Inside the dependency: `if x_api_key is None or x_api_key != 'test-key': raise HTTPException(status_code=401, detail='Bad API key')`. Add `api_key: str = Depends(verify_api_key)` to protected routes."
+4. "Full dependency: `def verify_api_key(x_api_key: str | None = Header(default=None)) -> str: if x_api_key is None or x_api_key != 'test-key': raise HTTPException(status_code=401, detail='Bad API key'); return x_api_key`. Route: `@app.get('/items') async def list_items(api_key: str = Depends(verify_api_key)) -> list[Item]: ...`."
 
 ---
 
 ### Challenge 10F — Middleware: timing header (sync test)
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] Response carries header `x-process-time`.
+- [ ] Value parses as `float >= 0`.
 
 Add request-timing middleware that sets `X-Process-Time` on every response. Write a pytest test using FastAPI's sync `TestClient` — no async, no extra plugins needed.
 
@@ -1506,11 +1588,21 @@ def test_timing():
 ---
 
 ### Challenge 10G — Async test client (httpx.AsyncClient)
+> 👁 **CC-verified.**
 
-Convert the 10F test to use `httpx.AsyncClient` with ASGI transport (tests the app in-process, no real server). Requires `pytest-asyncio` (already installed in Module 0).
+**Acceptance:**
+- [ ] The async test contains `assert "x-process-time" in response.headers` (grep the test file — a status-only assertion does not count; green must depend on the header being present).
+- [ ] `uv run pytest` on that test → green.
+
+Convert the 10F test to use `httpx.AsyncClient` with ASGI transport (tests the app in-process, no real server). Requires `pytest-asyncio` (already installed in Module 0). The header assertion must be the thing that makes the test pass:
 
 ```python
 from httpx import AsyncClient, ASGITransport
+
+async def test_timing_async():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.get("/items")
+    assert "x-process-time" in response.headers
 ```
 
 **Hints** (CC delivers one per "hint" request):
@@ -1626,6 +1718,12 @@ asyncio_mode = "auto"
 ---
 
 ### Challenge 11A — scaffold a packaged project
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `file-auditor/pyproject.toml` has a `[build-system]` table.
+- [ ] `src/file_auditor/` exists.
+- [ ] `httpx` + `pydantic` in `[project] dependencies`; `pytest` + `mypy` in `[dependency-groups] dev`.
 
 Create a new packaged project called `file-auditor` using `uv init file-auditor --package`. Inspect the generated `pyproject.toml` and observe:
 - The `[build-system]` section (required for entry points and `uv build`)
@@ -1642,6 +1740,12 @@ Then add `httpx` and `pydantic` as runtime deps and `pytest` + `mypy` as dev dep
 ---
 
 ### Challenge 11B — Understand and modify the generated entry point
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `uv run file-auditor` → exit 0, prints the message.
+- [ ] After moving `main()`, `[project.scripts]` reads `file-auditor = "file_auditor.main:main"`.
+- [ ] `uv run file-auditor` still exit 0.
 
 `uv init --package` already generated `[project.scripts]` and a `main()` in `src/file_auditor/__init__.py`. Your task:
 1. Verify `uv run file-auditor` works as-is (prints the generated message)
@@ -1657,30 +1761,46 @@ Then add `httpx` and `pydantic` as runtime deps and `pytest` + `mypy` as dev dep
 ---
 
 ### Challenge 11C — split dev vs runtime deps
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `uv sync --no-dev && uv run --no-dev python -c "import pytest"` → nonzero exit (`ModuleNotFoundError`). The `uv sync --no-dev` is **required**: a bare `uv run --no-dev` does not prune already-installed dev files, so it can falsely exit 0 if the env was last synced with dev deps.
+- [ ] `uv sync && uv run python -c "import pytest"` → exit 0 (restores the dev group).
 
 Given a project with `httpx`, `pytest`, `mypy`, `pydantic` all in `[project] dependencies`:
 - Move `pytest` and `mypy` to `[dependency-groups] dev`
-- Verify: `uv run --no-dev python -c 'import pytest'` fails with `ModuleNotFoundError`
+- Verify: `uv sync --no-dev && uv run --no-dev python -c 'import pytest'` fails with `ModuleNotFoundError`, then `uv sync` to restore
 
 **Hints** (CC delivers one per "hint" request):
 1. "What `uv add` flag makes a package dev-only?"
 2. "`uv add --dev pytest mypy` adds them to `[dependency-groups] dev`. But they're still in `[project] dependencies` — remove them manually from that list in `pyproject.toml`."
-3. "Run `uv run --no-dev python -c 'import pytest'` — the `--no-dev` flag excludes the dev group for this run. It should fail with `ModuleNotFoundError` if the split worked. A bare `uv run` (without `--no-dev`) will re-include dev deps."
+3. "`--no-dev` excludes the dev group, but only `uv sync --no-dev` actually rebuilds the environment without it — `uv run --no-dev` alone leaves previously-installed dev packages importable. So: `uv sync --no-dev` (expect `import pytest` to fail), then `uv sync` to put the dev group back."
 
 ---
 
 ### Challenge 11D — configure ruff + mypy in `pyproject.toml`
+> 👁 **CC-verified.**
 
-Add `[tool.mypy]` with `strict = true` and `[tool.ruff.lint]` enabling rules `E`, `F`, `ANN`. Run both on the `file_auditor/` package. Fix any issues until both exit 0.
+**Acceptance:**
+- [ ] `uv run mypy src/file_auditor/` → exit 0.
+- [ ] `uv run ruff check src/file_auditor/` → exit 0.
+- [ ] `ruff` and `mypy` are in this project's `[dependency-groups] dev` (so the checks run from the project `.venv`, not a global tool cache).
+
+Add `ruff` + `mypy` as dev deps, then add `[tool.mypy]` with `strict = true` and `[tool.ruff.lint]` enabling rules `E`, `F`, `ANN`. Run both on the `src/file_auditor/` package (the `--package` scaffold uses a `src/` layout — the package path is `src/file_auditor/`, not `file_auditor/`). Fix any issues until both exit 0.
 
 **Hints** (CC delivers one per "hint" request):
-1. "Where in `pyproject.toml` does per-tool config go?"
-2. "`[tool.mypy] strict = true` and `[tool.ruff.lint] select = ['E','F','ANN']`. Run: `uv run mypy file_auditor/` and `uv run ruff check file_auditor/`."
+1. "First make the tools available to this project: `uv add --dev ruff mypy`. Where in `pyproject.toml` does per-tool config go?"
+2. "`[tool.mypy] strict = true` and `[tool.ruff.lint] select = ['E','F','ANN']`. Run against the src path: `uv run mypy src/file_auditor/` and `uv run ruff check src/file_auditor/`."
 3. "Common mypy errors with `strict`: missing return type annotation, `Any` in function params. Add `-> None` to `main()` and type-annotate all function signatures."
 
 ---
 
 ### Challenge 11E — runtime version from metadata
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `uv run file-auditor --version` prints the installed version string.
+- [ ] The fallback branch works: `uv run python -c "from importlib.metadata import version, PackageNotFoundError;\ntry: version('does-not-exist-xyz')\nexcept PackageNotFoundError: print('dev')"` prints `dev`. (Can't test by uninstalling the package itself, so probe the `except PackageNotFoundError → 'dev'` path with a bogus name.)
 
 In `file_auditor/main.py`, expose `__version__` read from the installed package metadata. Add a `--version` flag to the CLI that prints it.
 
@@ -1692,6 +1812,12 @@ In `file_auditor/main.py`, expose `__version__` read from the installed package 
 ---
 
 ### Challenge 11F — Integration: package 9E as an installable CLI
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `uv run dated-walker <dir> <pattern>` runs and lists matches.
+- [ ] `uv run mypy .` → exit 0.
+- [ ] `[project.scripts]` entry point present.
 
 Take the `find_dated_files` function from Challenge 9E. Package it as:
 - An installable CLI `dated-walker <directory> <pattern>`
@@ -1708,7 +1834,7 @@ Take the `find_dated_files` function from Challenge 9E. Package it as:
 
 ## Module 12 — Integration Capstone *(Optional)*
 
-> **CC instruction:** This module is optional. Recommend it after completing Modules 9–11. It is significantly harder than prior challenges. Inform the user upfront. Score separately.
+> **CC instruction:** This module is optional. Recommend it after completing Modules 9–11. It is significantly harder than prior challenges. Inform the user upfront. Track its completion separately — it does not count toward the 22 + 17.
 
 **New concept introduced here — `httpx.MockTransport`:**
 Unlike `ASGITransport` (Module 10G, which wraps your own FastAPI app), `MockTransport` intercepts requests with a custom handler function — used when there's no local app to wrap (e.g., testing against an external API). Handler signature: `def handler(request: httpx.Request) -> httpx.Response: return httpx.Response(200, json={...})`. Pass to client: `httpx.Client(transport=httpx.MockTransport(handler))`.
@@ -1723,6 +1849,11 @@ Unlike `ASGITransport` (Module 10G, which wraps your own FastAPI app), `MockTran
 ---
 
 ### Challenge 12A — CLI scaffold
+> 👁 **CC-verified.**
+
+**Acceptance:**
+- [ ] `argparse` defines `--dir`, `--pattern`, `--endpoint` (required), `--concurrency` (default 5), `--version`.
+- [ ] Invoking with a required arg missing → nonzero exit (`SystemExit`).
 
 Stub out `file_sync/main.py` with `argparse`:
 - `--dir` (required): directory to scan
@@ -1739,6 +1870,7 @@ Stub out `file_sync/main.py` with `argparse`:
 ---
 
 ### Challenge 12B — typed directory walker
+> 🧪 **pytest-verified.** Fill `solutions/challenge_12b.py`. Verify: `uv run pytest tests/test_challenge_12b.py`. Don't read the test's expected values before attempting (honor system).
 
 Write `scan_directory(root: str, pattern: str) -> list[Path]` that returns all files matching the regex pattern.
 
@@ -1749,6 +1881,7 @@ Write `scan_directory(root: str, pattern: str) -> list[Path]` that returns all f
 ---
 
 ### Challenge 12C — async uploader with Pydantic response
+> 🧪 **pytest-verified.** Fill `solutions/challenge_12c.py`. Verify: `uv run pytest tests/test_challenge_12c.py`. Don't read the test's expected values before attempting (honor system).
 
 Write `upload_file(client: httpx.AsyncClient, path: Path, endpoint: str) -> UploadResult` where `UploadResult(BaseModel)` validates the server response. The server returns `{"ok": True, "bytes_received": int}` — define `UploadResult` accordingly. Simulate the server with `httpx.MockTransport` in tests.
 
@@ -1761,6 +1894,7 @@ Write `upload_file(client: httpx.AsyncClient, path: Path, endpoint: str) -> Uplo
 ---
 
 ### Challenge 12D — wire together with Semaphore
+> 🧪 **pytest-verified.** Fill `solutions/challenge_12d.py`. Verify: `uv run pytest tests/test_challenge_12d.py`. Don't read the test's expected values before attempting (honor system).
 
 Write `sync_all(paths: list[Path], endpoint: str, concurrency: int) -> list[UploadResult]` that uploads all files with bounded concurrency.
 
@@ -1773,8 +1907,12 @@ Write `sync_all(paths: list[Path], endpoint: str, concurrency: int) -> list[Uplo
 ---
 
 ### Challenge 12E — mypy strict compliance
+> 👁 **CC-verified.**
 
-Run `uv run mypy file_sync/`. Fix all errors. (`strict = true` is already set in `pyproject.toml` — no need to pass `--strict` on the command line.)
+**Acceptance:**
+- [ ] `uv run mypy src/file_sync/` → exit 0.
+
+Run `uv run mypy src/file_sync/`. Fix all errors. (The `--package` scaffold uses a `src/` layout — the package path is `src/file_sync/`, not `file_sync/`. `strict = true` is already set in `pyproject.toml` — no need to pass `--strict` on the command line.)
 
 Common errors to expect:
 - Missing return type annotations
@@ -1830,7 +1968,7 @@ These are the specific questions most likely to come up verbally. Know the answe
 
 ## End-of-Day Self-Assessment
 
-> CC: Run the user through these verbally. No code — just Q&A. Score each 1-3 (1=shaky, 2=solid, 3=nailed). Report final score.
+> CC: Run the user through these verbally. No code — just Q&A. For each, note whether it feels shaky, solid, or nailed — no numeric score; flag the shaky ones for review.
 
 1. Explain the GIL and when you'd choose `threading` vs `multiprocessing` vs `asyncio`.
 2. What happens when you use a mutable object as a default argument?
@@ -1845,14 +1983,11 @@ These are the specific questions most likely to come up verbally. Know the answe
 
 ---
 
-## Scoring Reference
+## Completion Reference
 
-| Module | Points |
-|---|---|
-| 0 | Pass/Fail (no score) |
-| 1–8 | 1 pt per challenge without hints; 0.5 pt with hints |
-| 9–11 | Same scale |
-| 12 | Bonus: 1 pt per phase (12A–12E) |
+Track pass/fail completion, not points:
 
-**Max score (excluding capstone):** 34 points  
-**Capstone bonus:** up to 5 points (12A–12E)
+- **🧪 pytest-verified:** `[passing / 22]` — a challenge counts done when `uv run pytest tests/test_challenge_<id>.py` is green.
+- **👁 CC-verified:** `[done / 17]` — counts done when every `Acceptance` checklist item passes.
+
+Module 0 is pass/fail setup. Module 12 (capstone, optional) is tracked separately and does not count toward the 22 + 17.

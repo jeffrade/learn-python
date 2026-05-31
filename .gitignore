@@ -1,8 +1,37 @@
-#TODO Python ignore patterns
-*.egg-info/
+# --- Python ---
 __pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+*.egg
 
-# app specific
+# Virtual environments / uv
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# --- Editor / OS ---
+.DS_Store
+*.swp
+
+# --- Claude Code ---
+# Shared project config (.claude/settings.json) is tracked; local overrides are not.
+.claude/settings.local.json
+
+# --- App specific ---
 claude.session
 claude.txt
 claude.chat

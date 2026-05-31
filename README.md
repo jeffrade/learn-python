@@ -1,26 +1,20 @@
 # learn-python
 
-Interactive Python study guide for Claude Code. Targets Java developers learning Python from scratch.
+Interactive Python study guide for **Java developers**, run through Claude Code as your tutor.
 
-## Quick start
+## Start
 
 ```bash
-git clone <repo>
-cd learn-python
 claude
 ```
+Then say:
+> Work through python3_study_day.md — start at Module 0, run me through it interactively.
 
-Then tell Claude Code:
-```
-"Let's work through python3_study_day.md — start at Module 0 and run me through it interactively."
-```
+## What you get
 
-## What's covered
+13 modules (0–12): setup → core Python → stdlib → web/API (FastAPI + httpx) → packaging → capstone CLI.
 
-- **Day 1** (~6.5 hrs): Environment setup (uv + Python 3.11) + Modules 1–8 (data model, generators, decorators, OOP, type hints, concurrency, error handling, testing)
-- **Day 2** (~3 hrs): Modules 9–11 (stdlib depth, web/API with FastAPI + httpx, packaging with pyproject.toml + uv)
-- **Optional** (~2 hrs): Module 12 — integration capstone building a typed packaged CLI
+- **39 challenges, deterministic verdicts** — 22 pytest-verified (`uv run pytest -m challenge`), 17 with fixed acceptance checklists.
+- Claude tutors (concepts, hints, runs the verdict) — never grades subjectively or edits your code.
 
-## Scoring
-
-34 challenges across Modules 1–11 (1 pt without hints, 0.5 pt with hints). Module 12 adds 5 bonus pts.
+Needs [uv](https://docs.astral.sh/uv/). No manual venv activation.
