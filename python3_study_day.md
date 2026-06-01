@@ -485,13 +485,20 @@ inv.count = -1   # ValueError
 ### Challenge 3A
 > 🧪 **pytest-verified.** Fill `solutions/challenge_3a.py`. Verify: `uv run pytest tests/test_challenge_3a.py`. Don't read the test's expected values before attempting (honor system).
 
-Write a decorator `@rate_limit(calls_per_second=2)` that raises `RuntimeError` if the decorated function is called more than N times per second.
+Write a decorator `@repeat(times=N)` that calls the decorated function `N` times and returns a list of all return values.
+
+```python
+@repeat(times=3)
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+greet("Alice")  # ["Hello, Alice!", "Hello, Alice!", "Hello, Alice!"]
+```
 
 **Hints** (CC delivers one per "hint" request):
-1. "You need to track WHEN the function was called. What data structure efficiently stores a rolling window of timestamps?"
-2. "Use `collections.deque()` in closure scope. On each call, record `time.time()`, purge entries older than 1 second, then check `len(calls) >= calls_per_second`."
-3. "Outer fn takes `calls_per_second`, returns `decorator`. `decorator` takes `func`, returns `wrapper`. `wrapper` manages `calls = deque()` in its enclosing scope."
-4. "Raise `RuntimeError('rate limit exceeded')` before calling `func` if the count check fails. Otherwise append the timestamp and proceed."
+1. "Three layers: `repeat(times)` → `decorator(func)` → `wrapper(*args, **kwargs)`. Which layer builds the result list?"
+2. "`wrapper` loops `times` times, calling `func(*args, **kwargs)` each iteration, collecting results in a list."
+3. "`results = [func(*args, **kwargs) for _ in range(times)]` — one line inside `wrapper`. Return `results`."
 
 ### Challenge 3B
 > 🧪 **pytest-verified.** Fill `solutions/challenge_3b.py`. Verify: `uv run pytest tests/test_challenge_3b.py`. Don't read the test's expected values before attempting (honor system).

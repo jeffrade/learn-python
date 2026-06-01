@@ -1,27 +1,39 @@
 import pytest
 
-from conftest import Clock
-from solutions.challenge_3a import rate_limit
+from solutions.challenge_3a import repeat
 
 
 @pytest.mark.challenge("3A")
-def test_allows_up_to_limit_then_raises(fake_clock: Clock) -> None:
-    @rate_limit(calls_per_second=2)
-    def f() -> str:
-        return "ok"
+def test_repeat_returns_list_of_results() -> None:
+    @repeat(times=3)
+    def greet(name: str) -> str:
+        return f"Hello, {name}!"
 
-    assert f() == "ok"
-    assert f() == "ok"
-    with pytest.raises(RuntimeError):
-        f()
+    assert greet("Alice") == ["Hello, Alice!", "Hello, Alice!", "Hello, Alice!"]
 
 
 @pytest.mark.challenge("3A")
-def test_window_resets_after_one_second(fake_clock: Clock) -> None:
-    @rate_limit(calls_per_second=1)
-    def f() -> str:
-        return "ok"
+def test_repeat_zero_times() -> None:
+    @repeat(times=0)
+    def f() -> int:
+        return 42
 
-    assert f() == "ok"
-    fake_clock.advance(1.1)
-    assert f() == "ok"
+    assert f() == []
+
+
+@pytest.mark.challenge("3A")
+def test_repeat_one_time() -> None:
+    @repeat(times=1)
+    def f() -> int:
+        return 7
+
+    assert f() == [7]
+
+
+@pytest.mark.challenge("3A")
+def test_repeat_forwards_args() -> None:
+    @repeat(times=2)
+    def add(x: int, y: int) -> int:
+        return x + y
+
+    assert add(3, 4) == [7, 7]
